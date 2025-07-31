@@ -1,14 +1,16 @@
-Name:		listener
-Version:	2.0.0
-Release:	2
 Summary:	A sounds detection program
-Group:		Sound
-License:	GPL
-URL:		https://www.vanheusden.com/listener/
-Source:		http://www.vanheusden.com/listener/%{name}-%{version}.tgz
-Patch0:		listener-2.0.0-mdv-makefile.patch
-BuildRequires:	pkgconfig(ncurses)
+Name:	listener
+Version:	2.0.1
+Release:	1
+License:	GPLv2
+Group:	Sound
+Url:		https://www.vanheusden.com/listener/
+Source0:	http://www.vanheusden.com/listener/%{name}-%{version}.tgz
+Patch0:		listener-2.0.1-fix-makefile-paths.patch
+Patch1:		listener-2.0.1-fix-format-warning.patch
 BuildRequires:	pkgconfig(alsa)
+BuildRequires:	pkgconfig(ncurses)
+BuildRequires:	pkgconfig(portaudio-2.0)
 BuildRequires:	pkgconfig(sndfile)
 
 %description
@@ -16,18 +18,22 @@ This program listens for sound. If it detects any, it starts recording
 automatically and also automatically stops when things become silent
 again.
 
+%files
+%doc manual.html license.txt
+%config(noreplace) %{_sysconfdir}/%{name}.conf
+%{_bindir}/%{name}
+%{_bindir}/setlistener
+
+#-----------------------------------------------------------------------------
+
 %prep
-%setup -q
-%patch0 -p0
+%autosetup -p1
+
 
 %build
-%make
+%make_build
+
 
 %install
-%makeinstall_std
-
-%files
-%{_bindir}/*
-%config(noreplace) %{_sysconfdir}/*
-%doc manual.html
+%make_install
 

@@ -1,0 +1,12 @@
+diff -rupN listener-2.0.1.old/sl.c listener-2.0.1/sl.c
+--- listener-2.0.1.old/sl.c	2011-08-01 07:33:53.000000000 +0200
++++ listener-2.0.1/sl.c	2025-07-31 17:29:07.520781347 +0200
+@@ -276,7 +276,7 @@ int main(int argc, char *argv[])
+ 			mvwprintw(win, 7, 2, "<silence>");
+ 		}
+ 
+-		mvwprintw(win, 9, 25, "%d     ", tot_level / (rate * channels));
++		mvwprintw(win, 9, 25, "%lu     ", tot_level / (rate * channels));
+ 		mvwprintw(win, 10, 2, "Level min: %d, max: %d          ", min_level, max_level);
+ 		mvwprintw(win, 11, 22, "%d     ", max(1, n_threshold));
+ 
