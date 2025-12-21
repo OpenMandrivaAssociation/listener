@@ -8,6 +8,7 @@ Url:		https://www.vanheusden.com/listener/
 Source0:	http://www.vanheusden.com/listener/%{name}-%{version}.tgz
 Patch0:		listener-2.0.1-fix-makefile-paths.patch
 Patch1:		listener-2.0.1-fix-format-warning.patch
+BuildRequires:	make
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(ncurses)
 BuildRequires:	pkgconfig(portaudio-2.0)
