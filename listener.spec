@@ -2,12 +2,12 @@ Summary:	A sounds detection program
 Name:	listener
 Version:	2.0.1
 Release:	1
-License:	GPLv2
+License:	GPL-2.0-only
 Group:	Sound
 Url:		https://www.vanheusden.com/listener/
-Source0:	http://www.vanheusden.com/listener/%{name}-%{version}.tgz
-Patch0:		listener-2.0.1-fix-makefile-paths.patch
-Patch1:		listener-2.0.1-fix-format-warning.patch
+Source0:	https://www.vanheusden.com/listener/%{name}-%{version}.tgz
+Patch0:	listener-2.0.1-fix-makefile-paths.patch
+Patch1:	listener-2.0.1-fix-format-warning.patch
 BuildRequires:	make
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(ncurses)
@@ -32,6 +32,8 @@ again.
 
 
 %build
+# No configure, only Makefile
+%set_build_flags
 %make_build
 
 
